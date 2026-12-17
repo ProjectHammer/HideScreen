@@ -1,0 +1,205 @@
+<Window x:Class="Glass.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Glass - Screen Filter"
+        Width="390"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Topmost="True"
+        Background="#FFF5F5F5">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="22">
+            <TextBlock Text="Screen filter"
+                       FontSize="23"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,4" />
+            <TextBlock Text="Choose a transparent tint for your desktop."
+                       Foreground="#FF666666"
+                       Margin="0,0,0,20" />
+
+            <TextBlock Text="Filter color (hex)" FontWeight="SemiBold" />
+            <DockPanel Margin="0,7,0,16">
+                <Button Content="Apply"
+                        DockPanel.Dock="Right"
+                        Padding="14,6"
+                        Margin="8,0,0,0"
+                        Click="ApplyButton_Click" />
+                <TextBox x:Name="ColorHexTextBox"
+                         Text="F5C96B"
+                         Padding="8,6"
+                         VerticalContentAlignment="Center"
+                         MaxLength="7" />
+            </DockPanel>
+            <StackPanel Orientation="Horizontal"
+                        Margin="0,-8,0,16">
+                <Button Content="Warm"
+                        Padding="10,5"
+                        Margin="0,0,6,0"
+                        Click="WarmPreset_Click" />
+                <Button Content="Cool"
+                        Padding="10,5"
+                        Margin="0,0,6,0"
+                        Click="CoolPreset_Click" />
+                <Button Content="Neutral"
+                        Padding="10,5"
+                        Margin="0,0,6,0"
+                        Click="NeutralPreset_Click" />
+                <Button Content="Reset"
+                        Padding="10,5"
+                        Click="ResetButton_Click" />
+            </StackPanel>
+            <TextBlock x:Name="ValidationMessage"
+                       Foreground="#FFB42318"
+                       Margin="0,-12,0,12"
+                       Visibility="Collapsed"
+                       Text="Enter a 6-digit hex color, such as F5C96B." />
+
+            <DockPanel Margin="0,0,0,4">
+                <TextBlock Text="Filter strength"
+                           FontWeight="SemiBold" />
+                <TextBlock x:Name="StrengthValueText"
+                           DockPanel.Dock="Right"
+                           Foreground="#FF666666" />
+            </DockPanel>
+            <Slider x:Name="FilterStrengthSlider"
+                    Minimum="0"
+                    Maximum="70"
+                    Value="24"
+                    TickFrequency="1"
+                    IsSnapToTickEnabled="True"
+                    ValueChanged="OpacitySlider_ValueChanged" />
+
+            <TextBlock Text="Lower values keep more of your original screen visible."
+                       Foreground="#FF777777"
+                       FontSize="12"
+                       Margin="0,2,0,20" />
+
+            <Border Background="White"
+                    BorderBrush="#FFE1E1E1"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12"
+                    Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="Sound-triggered cool tint"
+                               FontWeight="SemiBold"
+                               FontSize="16" />
+                    <TextBlock Text="While listening, the filter stays off. A loud sound turns on the separate cool profile (#A9C7FF at 18%) for 5 seconds, then turns it off again. Stopping the mic restores your normal filter. Audio is analyzed locally and never saved."
+                               Foreground="#FF666666"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Margin="0,3,0,10" />
+                    <DockPanel>
+                        <Button x:Name="SoundMonitorButton"
+                                Content="Start microphone"
+                                Padding="12,6"
+                                Click="SoundMonitorButton_Click" />
+                        <TextBlock Text="Peak threshold"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,8,0"
+                                   Foreground="#FF666666" />
+                        <TextBlock x:Name="SoundThresholdValueText"
+                                   DockPanel.Dock="Right"
+                                   Foreground="#FF666666"
+                                   VerticalAlignment="Center" />
+                    </DockPanel>
+                    <Slider x:Name="SoundThresholdSlider"
+                            Minimum="5"
+                            Maximum="100"
+                            Value="45"
+                            TickFrequency="5"
+                            IsSnapToTickEnabled="True"
+                            ValueChanged="SoundThresholdSlider_ValueChanged"
+                            Margin="0,4,0,2" />
+                    <ProgressBar x:Name="MicrophoneLevelBar"
+                                 Minimum="0"
+                                 Maximum="100"
+                                 Height="8"
+                                 Value="0"
+                                 Margin="0,3,0,5" />
+                    <TextBlock x:Name="SoundMonitorStatusText"
+                               Text="Microphone is off."
+                               Foreground="#FF666666"
+                               FontSize="12" />
+                </StackPanel>
+            </Border>
+
+            <Border Background="White"
+                    BorderBrush="#FFE1E1E1"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12"
+                    Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="Experimental screen blur"
+                               FontWeight="SemiBold"
+                               FontSize="16" />
+                    <TextBlock Text="Blur and sharpening process the desktop and preview."
+                               Foreground="#FF666666"
+                               FontSize="12"
+                               Margin="0,3,0,10" />
+                    <Border Background="#FFF8F8F8"
+                            BorderBrush="#FFEAEAEA"
+                            BorderThickness="1"
+                            Height="112"
+                            Padding="4">
+                        <Image x:Name="PreviewImage"
+                               Stretch="Uniform"
+                               SnapsToDevicePixels="True" />
+                    </Border>
+                    <DockPanel Margin="0,12,0,0">
+                        <TextBlock Text="Whole-screen blur"
+                                   FontWeight="SemiBold" />
+                        <TextBlock x:Name="BlurValueText"
+                                   DockPanel.Dock="Right"
+                                   Foreground="#FF666666" />
+                    </DockPanel>
+                    <Slider x:Name="BlurSlider"
+                            Minimum="0"
+                            Maximum="16"
+                            Value="0"
+                            TickFrequency="1"
+                            IsSnapToTickEnabled="True"
+                            ValueChanged="CalibrationSlider_ValueChanged" />
+                    <DockPanel Margin="0,7,0,0">
+                        <TextBlock Text="Whole-screen sharpening"
+                                   FontWeight="SemiBold" />
+                        <TextBlock x:Name="SharpenValueText"
+                                   DockPanel.Dock="Right"
+                                   Foreground="#FF666666" />
+                    </DockPanel>
+                    <Slider x:Name="SharpenSlider"
+                            Minimum="0"
+                            Maximum="2"
+                            Value="0"
+                            TickFrequency="0.25"
+                            IsSnapToTickEnabled="True"
+                            ValueChanged="CalibrationSlider_ValueChanged" />
+                    <TextBlock Text="Experimental edge enhancement may create halos or discomfort. It is not vision correction or a glasses replacement."
+                               Foreground="#FF8A4B08"
+                               FontSize="11"
+                               TextWrapping="Wrap"
+                               Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+
+            <DockPanel>
+                <Button x:Name="ToggleFilterButton"
+                        Content="Pause filter"
+                        Padding="12,7"
+                        Click="ToggleFilterButton_Click" />
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal">
+                    <Button Content="Minimize"
+                            Padding="14,7"
+                            Margin="0,0,8,0"
+                            Click="MinimizeButton_Click" />
+                    <Button Content="Exit"
+                            Padding="18,7"
+                            Click="ExitButton_Click" />
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
